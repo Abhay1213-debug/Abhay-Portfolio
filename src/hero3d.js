@@ -191,7 +191,7 @@ export function initHero3D(host) {
         ]
       : [
           // football: lower-left edge of the portrait, overlapping it
-          { p: screenToWorld(cx - w * 0.5, cy + h * 0.28, 1.2), s: size(w * 0.5, 1.2, 1.25) },
+          { p: screenToWorld(cx - w * 0.36, cy + h * 0.33, 1.2), s: size(w * 0.42, 1.2, 1.25) },
           // medal: right edge, closest to camera
           { p: screenToWorld(cx + w * 0.5, cy - h * 0.12, 2.0), s: size(w * 0.36, 2.0, 1.0) },
           // peak: lower-right

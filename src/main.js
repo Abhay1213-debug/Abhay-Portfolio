@@ -61,6 +61,27 @@ const spy = new IntersectionObserver(
 );
 links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean).forEach((s) => spy.observe(s));
 
+// Maker's Lab media: the spider robot loops while on screen; the drone plays on tap.
+document.querySelectorAll(".auto-video").forEach((v) => {
+  if (reduce) return;
+  new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.4 }).observe(v);
+});
+document.querySelectorAll(".tap-video").forEach((fig) => {
+  const v = fig.querySelector("video");
+  const btn = fig.querySelector(".play");
+  btn.addEventListener("click", () => {
+    if (v.paused) {
+      fig.classList.add("playing");
+      v.play().catch(() => {});
+      btn.textContent = "❚❚ Pause";
+    } else {
+      v.pause();
+      btn.textContent = "▶ Watch it fly";
+    }
+  });
+  v.addEventListener("ended", () => { fig.classList.remove("playing"); btn.textContent = "▶ Watch it fly"; });
+});
+
 // 3D layers load on demand so the first paint stays light.
 if (rich) {
   import("./hero3d.js").then(({ initHero3D }) => initHero3D(document.getElementById("hero")));
